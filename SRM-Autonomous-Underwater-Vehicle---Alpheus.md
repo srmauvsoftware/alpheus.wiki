@@ -1,7 +1,3 @@
 ### Hello, Welcome to SRMAUV's Software Wiki.
 
-We are a team of undergraduates at SRM University, Chennai, India developing software for an underwater autonomous vehicle. The software stack is based upon the framework [ROBOTICS OPERATING SYSTEM](http://wiki.ros.org/kinetic) to interface the source code and the sensors present in our vehicle.
-
-#### Following are the packages present in the repository :
-
-1. Teleop - Control and Test Alpheus.
+We are a team of undergraduates at SRM University, Chennai, India developing software for an underwater autonomous vehicle. The software stack is based upon the framework [ROBOTICS OPERATING SYSTEM](http://wiki.ros.org/kinetic) to interface the source code and the sensors present in our vehicle. The team participates in the Students Autonomous Underwater Vehicle Challenges organized by the National Institute of Ocean Technology (NIOT) followed by the participation in the AUVSI Foundation International RoboSub Competition held in SSC Pacific TRANSDEC, San Diego, CA.
