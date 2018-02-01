@@ -5,8 +5,6 @@
 
 [[Alpheus Actions]]
 
-[[Alpheus Messages]]
-
 [[Control]]
 
 [[Mission Planner]]
