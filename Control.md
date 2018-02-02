@@ -1,55 +1,41 @@
-**CONTROLLER.CPP**
+## Package Control
+Vehicle control is achieved through a combination of Proportional Integral Derivative(PID) controllers. The autonomous operation of the AUV is brought about using set-point
+directives to the PID control loops. Pose and Depth of the vehicle is determined from the inbound IMU and the Pressure Sensor Data. Each PID controller maintains the pose and the depth of the vehicle using setpoint directives from the High-Level Software which includes GUI while testing and Mission PLanner while autonomous.
 
-Initialising a thrusterPub publisher that will later publish the /thruster information via the /thruster topic.
+## Publisher
+1. /thruster 
+This package publishes processed thruster PWM values ranging from 1100 to 1900 on the topic /thruster which is subscribed in the microcontrollers controlling the thruster servos.
 	
-This topic is being subscribed by the GUI’s thruster tab where the thruster speeds are displayed.
+## Subscribers
+1. /imu/HeadingTrue_degree (Published by SpartonCompassIMU):
+* To control the heading and pose of the vehicle.
+* Callback Function: Updates the variable heading_value to maintain the heading or to reach a heading goal.
 
-Subscribing to-
+2. /pressure (Published by Pressure Sensor):
+* To control the depth of the vehicle.
+* Callback Function: Updates the variable pressure_value to maintain the depth or to reach a depth goal.
 
-*  _/imu/HeadingTrue_degree_ (Published by SpartonCompassIMU)
+3. /offsetData (Published by Image Processing Scripts)
+* It feeds the controller, goals, to reach a particular heading or depth(pressure) according to the target detected in image processing scripts.
+* Callback Function: Receives offset data from image processing scripts.
 
-Corresponding callback- getHeading()- updating the heading_value.
+4. /pressurePIDdata and /headingPIDdata (Published By Mission Planner, GUI)
+* PID Gain constants may vary in different conditions making them dynamic variables, so while testing we feed PID constants from GUI and while autonomous operations we feed PID constants from Mission Planner.
+* Corresponding callback- Updates the PID Gain Constans for heading and depth. (hKp,hKi,hKd and pKp,pKi,pKd).
+---
 
-*  _/pressure_ (Published by depthtest.py)
- 	
-Corresponding callback- getPressure()- updating pressure_value.
-
-*  _/offsetData_ (Published by frontCam.py containing processed image's estimated gate center coordinates)
- 	
-Corresponding callback- getOffset()- updating offset.x and y
-
-*  _/pressurePIDdata_ and _/headingPIDdata_
- 	
-Corresponding callback- initialising PID proportional gain constants. (hKp,hKi,hKd and pKp,pKi,pKd)
-
-Then, initialising thruster speeds- 
-  
-  ```
-thruster.speedfwd1 = 1500;
-thruster.speedfwd2 = 1500;
- 
-thruster.speedup1 = 1500;
-thruster.speedup2 = 1500;
-
-thruster.speedup3 = 1500;
-thruster.speedup4 = 1500;
-thruster.speeddir1 = 1500;
-thruster.speeddir2 = 1500;
-```
-
-Heading and pressure controller functions HeadingController(), PressureController() mapping PID constants to PWM values and correspondingly updating thruster direction oriented speeds on the basis of calculated tval. 
-
-  HeadingController()
+## HeadingController()
+Function maintains the heading of the vehicle, updates the heading thorugh PID controller when new goal is arrived and publishes the updated thruster values accordingly.
 ```
 thruster.speeddir1 = 1500 - tVal;
 thruster.speeddir2 = 1500 - tVal;
 ```
 
-PressureController()
+## PressureController()
+Function maintains the depth of the vehicle, updates the depth through PID Controller when new goal is arrived and publishes the updated thruster values accordingly.
 ```
 thruster.speedup1 = 1500 - tVal;
-  thruster.speedup2 = 1500 - tVal;
-  thruster.speedup3 = 1500 - tVal;
-  thruster.speedup4 = 1500 - tVal;
+thruster.speedup2 = 1500 - tVal;
+thruster.speedup3 = 1500 - tVal;
+thruster.speedup4 = 1500 - tVal;
 ```
-Finally, publishing the thruster information via the thrusterPub publisher, to be subscribed by the GUI.
