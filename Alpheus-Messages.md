@@ -2,15 +2,15 @@ Alpheus Custom messages used by Alpheus nodes to communicate.
 
 1. headingPID
 ```
-float32 hKp  // proportional coefficient for heading control
-float32 hKi  // integral coefficient for heading control
-float32 hKd  // derivative coefficient for heading control
+float32 hKp  // Proportional Gain Constant
+float32 hKi  // Integral Gain Constant
+float32 hKd  // Derivative Gain Constant
 ```
 2. pressurePID
 ```
-float32 pKp  // proportional coefficient for pressure control
-float32 pKi  // integral coefficient for pressure control
-float32 pKd  // derivative coefficient for pressure control
+float32 pKp  // Proportional Gain Constant
+float32 pKi  // Integral Gain Constant
+float32 pKd  // Derivative Gain Constant
 ```
 
 3. offsetData
