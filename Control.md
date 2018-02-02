@@ -1,11 +1,10 @@
 ## Package Control
-Vehicle control is achieved through a combination of Proportional Integral Derivative(PID) controllers. The autonomous operation of the AUV is brought about using set-point
+Control of the vehicle is achieved through a combination of Proportional Integral Derivative(PID) controllers. The autonomous operation of the AUV is brought about using set-point
 directives to the PID control loops. Pose and Depth of the vehicle is determined from the inbound IMU and the Pressure Sensor Data. Each PID controller maintains the pose and the depth of the vehicle using setpoint directives from the High-Level Software which includes GUI while testing and Mission PLanner while autonomous.
-
 ## Publisher
 1. /thruster 
 This package publishes processed thruster PWM values ranging from 1100 to 1900 on the topic /thruster which is subscribed in the microcontrollers controlling the thruster servos.
-	
+
 ## Subscribers
 1. /imu/HeadingTrue_degree (Published by SpartonCompassIMU):
 * To control the heading and pose of the vehicle.
