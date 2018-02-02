@@ -1,4 +1,4 @@
-### GUI.PY
+## GUI.PY
 
 GUI for the AUV’s telemetry based information with three tabs/frames-
 
