@@ -22,8 +22,34 @@ Corresponding callback- getOffset()- updating offset.x and y
  	
 Corresponding callback- initialising PID proportional gain constants. (hKp,hKi,hKd and pKp,pKi,pKd)
 
-Then, initialising thruster speeds- _thruster.speedfwd1_, _thruster.speedfwd2_, _thruster.speedup1_, _thruster.speedup2_, _thruster.speedup3_, _thruster.speedup4_, _thruster.speeddir1_, _thruster.speeddir2_ to 1500.
+Then, initialising thruster speeds- 
+  
+  ```
+thruster.speedfwd1 = 1500;
+thruster.speedfwd2 = 1500;
+ 
+thruster.speedup1 = 1500;
+thruster.speedup2 = 1500;
 
-Heading and pressure controller functions HeadingController(), PressureController() mapping PID constants to PWM values and correspondingly updating thruster direction oriented speeds.
+thruster.speedup3 = 1500;
+thruster.speedup4 = 1500;
+thruster.speeddir1 = 1500;
+thruster.speeddir2 = 1500;
+```
 
+Heading and pressure controller functions HeadingController(), PressureController() mapping PID constants to PWM values and correspondingly updating thruster direction oriented speeds on the basis of calculated tval. 
+
+  HeadingController()
+```
+thruster.speeddir1 = 1500 - tVal;
+thruster.speeddir2 = 1500 - tVal;
+```
+
+PressureController()
+```
+thruster.speedup1 = 1500 - tVal;
+  thruster.speedup2 = 1500 - tVal;
+  thruster.speedup3 = 1500 - tVal;
+  thruster.speedup4 = 1500 - tVal;
+```
 Finally, publishing the thruster information via the thrusterPub publisher, to be subscribed by the GUI.
